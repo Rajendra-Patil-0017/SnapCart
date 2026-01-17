@@ -1,0 +1,697 @@
+/* Modern Login Page */
+.login {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg,
+        rgba(252, 227, 254, 0.95) 0%,
+        rgba(225, 255, 234, 0.9) 50%,
+        rgba(255, 255, 255, 0.95) 100%);
+    backdrop-filter: blur(1px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-xl, 2rem) var(--space-md, 1rem);
+    position: relative;
+    overflow: hidden;
+}
+
+.login::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Enhanced Dark Mode */
+body.dark-mode .login {
+    background: linear-gradient(135deg,
+        rgba(17, 24, 39, 0.95) 0%,
+        rgba(31, 41, 55, 0.9) 50%,
+        rgba(17, 24, 39, 0.95) 100%);
+}
+
+body.dark-mode .login::before {
+    background: radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.15) 0%, transparent 50%);
+}
+
+/* Main Container */
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    min-height: 450px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin: auto;
+    padding: var(--space-2xl, 3rem) var(--space-xl, 2rem);
+    border-radius: var(--radius-2xl, 1rem);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: slideInUp 0.6s ease-out;
+}
+
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg,
+        var(--primary, #3b82f6),
+        var(--secondary, #10b981),
+        var(--accent, #f59e0b));
+    z-index: 1;
+}
+
+/* Enhanced Dark Mode for Container */
+body.dark-mode .login-container {
+    background: rgba(31, 41, 55, 0.95);
+    border-color: rgba(75, 85, 99, 0.3);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+}
+
+/* Typography */
+.login-container h1 {
+    margin: var(--space-md, 1rem) 0 var(--space-xl, 2rem) 0;
+    font-size: clamp(1.75rem, 4vw, 2rem);
+    font-weight: 800;
+    color: var(--text-primary, #111827);
+    background: linear-gradient(135deg,
+        var(--text-primary, #111827),
+        var(--primary, #3b82f6));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    z-index: 2;
+}
+
+body.dark-mode .login-container h1 {
+    background: linear-gradient(135deg,
+        var(--dark-text-primary, #f9fafb),
+        var(--accent, #f59e0b));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Form Fields */
+.login-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg, 1.5rem);
+    margin-top: var(--space-xl, 2rem);
+    position: relative;
+    z-index: 2;
+}
+
+.login-fields input {
+    height: 56px;
+    width: 100%;
+    padding: 0 var(--space-lg, 1.5rem);
+    border: 2px solid var(--border-color, #e5e7eb);
+    border-radius: var(--radius-lg, 0.5rem);
+    outline: none;
+    color: var(--text-primary, #111827);
+    font-size: 1rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.login-fields input::placeholder {
+    color: var(--text-muted, #9ca3af);
+    font-weight: 400;
+}
+
+.login-fields input:focus {
+    border-color: var(--primary, #3b82f6);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    background: rgba(255, 255, 255, 0.95);
+    transform: translateY(-2px);
+}
+
+.login-fields input:valid {
+    border-color: var(--success, #22c55e);
+}
+
+.login-fields input:invalid:not(:placeholder-shown) {
+    border-color: var(--danger, #ef4444);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+
+
+body.dark-mode .login-fields input:focus {
+    background: rgba(31, 41, 55, 0.95);
+    border-color: var(--accent, #f59e0b);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+/* Enhanced Login Button */
+.login-container button {
+    width: 100%;
+    height: 56px;
+    color: white;
+    background: linear-gradient(135deg,
+        var(--primary, #3b82f6) 0%,
+        var(--primary-hover, #2563eb) 50%,
+        var(--secondary, #10b981) 100%);
+    margin-top: var(--space-xl, 2rem);
+    border: none;
+    border-radius: var(--radius-full, 9999px);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.3),
+                0 2px 4px 0 rgba(59, 130, 246, 0.2);
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm, 0.5rem);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.login-container button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 100%);
+    transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.login-container button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+    z-index: 1;
+}
+
+.login-container button:hover::before {
+    left: 100%;
+}
+
+.login-container button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px 0 rgba(59, 130, 246, 0.4),
+                0 6px 12px 0 rgba(59, 130, 246, 0.3);
+    background: linear-gradient(135deg,
+        var(--primary-hover, #2563eb) 0%,
+        var(--secondary, #10b981) 50%,
+        var(--accent, #f59e0b) 100%);
+}
+
+.login-container button:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 0 6px 16px 0 rgba(59, 130, 246, 0.3),
+                0 3px 6px 0 rgba(59, 130, 246, 0.2);
+    transition-duration: 0.1s;
+}
+
+.login-container button:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* Loading State */
+.login-container button.loading {
+    pointer-events: none;
+    position: relative;
+}
+
+.login-container button.loading::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    z-index: 2;
+}
+
+.login-container button.loading span {
+    opacity: 0;
+}
+
+/* Success State */
+.login-container button.success {
+    background: linear-gradient(135deg,
+        var(--success, #22c55e) 0%,
+        var(--success-hover, #16a34a) 100%);
+    box-shadow: 0 4px 14px 0 rgba(34, 197, 94, 0.3);
+}
+
+.login-container button.success::before {
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.4) 50%,
+        transparent 100%);
+}
+
+/* Error State */
+.login-container button.error {
+    background: linear-gradient(135deg,
+        var(--danger, #ef4444) 0%,
+        var(--danger-hover, #dc2626) 100%);
+    box-shadow: 0 4px 14px 0 rgba(239, 68, 68, 0.3);
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Disabled State */
+.login-container button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 2px 8px 0 rgba(59, 130, 246, 0.2);
+    background: linear-gradient(135deg,
+        var(--gray-400, #9ca3af) 0%,
+        var(--gray-500, #6b7280) 100%);
+}
+
+.login-container button:disabled:hover {
+    transform: none;
+    box-shadow: 0 2px 8px 0 rgba(59, 130, 246, 0.2);
+}
+
+/* Button Content */
+.login-container button span {
+    position: relative;
+    z-index: 2;
+    transition: opacity 0.3s ease;
+}
+
+.login-container button .icon {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+}
+
+.login-container button:hover .icon {
+    transform: translateX(4px);
+}
+
+/* Enhanced Dark Mode */
+body.dark-mode .login-container button {
+    background: linear-gradient(135deg,
+        var(--accent, #f59e0b) 0%,
+        var(--primary, #3b82f6) 50%,
+        var(--secondary, #10b981) 100%);
+    box-shadow: 0 4px 14px 0 rgba(245, 158, 11, 0.3),
+                0 2px 4px 0 rgba(245, 158, 11, 0.2);
+}
+
+body.dark-mode .login-container button:hover {
+    background: linear-gradient(135deg,
+        var(--primary, #3b82f6) 0%,
+        var(--secondary, #10b981) 50%,
+        var(--accent, #f59e0b) 100%);
+    box-shadow: 0 12px 30px 0 rgba(245, 158, 11, 0.4),
+                0 6px 12px 0 rgba(245, 158, 11, 0.3);
+}
+
+body.dark-mode .login-container button.success {
+    background: linear-gradient(135deg,
+        var(--success, #22c55e) 0%,
+        var(--accent, #f59e0b) 100%);
+}
+
+body.dark-mode .login-container button.error {
+    background: linear-gradient(135deg,
+        var(--danger, #ef4444) 0%,
+        var(--danger-hover, #dc2626) 100%);
+}
+
+/* Loading Spinner Animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Enhanced Focus States */
+.login-container button:focus {
+    outline: none;
+    box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.3),
+                0 2px 4px 0 rgba(59, 130, 246, 0.2),
+                0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+.login-container button:focus:hover {
+    box-shadow: 0 12px 30px 0 rgba(59, 130, 246, 0.4),
+                0 6px 12px 0 rgba(59, 130, 246, 0.3),
+                0 0 0 3px rgba(59, 130, 246, 0.4);
+}
+
+/* Mobile Enhancements */
+@media (max-width: 480px) {
+    .login-container button {
+        height: 52px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.25px;
+    }
+
+    .login-container button .icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* Links and Text */
+.login-signup {
+    margin-top: var(--space-lg, 1.5rem);
+    color: var(--text-secondary, #6b7280);
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+    z-index: 2;
+}
+
+.login-signup span {
+    color: var(--primary, #3b82f6);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.login-signup span::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary, #3b82f6);
+    transition: width 0.3s ease;
+}
+
+.login-signup span:hover::after {
+    width: 100%;
+}
+
+.login-signup span:hover {
+    color: var(--primary-hover, #2563eb);
+}
+
+/* Enhanced Dark Mode for Links */
+body.dark-mode .login-signup {
+    color: var(--dark-text-secondary, #e5e7eb);
+}
+
+body.dark-mode .login-signup span {
+    color: var(--accent, #f59e0b);
+}
+
+body.dark-mode .login-signup span::after {
+    background: var(--accent, #f59e0b);
+}
+
+body.dark-mode .login-signup span:hover {
+    color: var(--primary, #3b82f6);
+}
+
+/* Animations */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .login {
+        padding: var(--space-lg, 1.5rem) var(--space-sm, 0.5rem);
+    }
+
+    .login-container {
+        padding: var(--space-xl, 2rem) var(--space-lg, 1.5rem);
+        max-width: 380px;
+    }
+
+    .login-fields input {
+        height: 52px;
+        font-size: 0.95rem;
+    }
+
+    .login-container button {
+        height: 52px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: var(--space-lg, 1.5rem) var(--space-md, 1rem);
+        margin: var(--space-md, 1rem);
+        max-width: none;
+    }
+
+    .login-fields {
+        gap: var(--space-md, 1rem);
+    }
+
+    .login-fields input {
+        height: 48px;
+        padding: 0 var(--space-md, 1rem);
+    }
+
+    .login-container button {
+        height: 48px;
+        margin-top: var(--space-lg, 1.5rem);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .login-container,
+    .login-fields input,
+    .login-container button,
+    .login-signup span {
+        animation: none;
+        transition: none;
+    }
+
+    .login-container button::before {
+        display: none;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .login-container {
+        border: 2px solid;
+    }
+
+    .login-fields input {
+        border-width: 3px;
+    }
+
+    .login-container h1 {
+        -webkit-text-fill-color: var(--text-primary, #111827);
+        background: none;
+    }
+
+    body.dark-mode .login-container h1 {
+        -webkit-text-fill-color: var(--dark-text-primary, #f9fafb);
+        background: none;
+    }
+}
+
+/* Focus States */
+.login-fields input:focus,
+.login-container button:focus,
+.login-signup span:focus {
+    outline: 2px solid var(--primary, #3b82f6);
+    outline-offset: 2px;
+}
+
+/* Modal overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Modal content */
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    max-width: 300px;
+    position: relative;
+    animation: slideInModal 0.3s ease-out;
+}
+
+.error-modal {
+    border-left: 4px solid #ef4444;
+}
+
+.success-modal {
+    border-left: 4px solid #4CAF50;
+}
+
+/* Checkmark container */
+.checkmark {
+    margin-bottom: 20px;
+}
+
+/* Checkmark SVG */
+.checkmark-svg {
+    width: 80px;
+    height: 80px;
+}
+
+/* Circle animation */
+.checkmark-circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    animation: checkmark-circle-anim 1s ease-in-out forwards;
+}
+
+/* Check path animation */
+.checkmark-check {
+    stroke-dasharray: 26;
+    stroke-dashoffset: 26;
+    animation: checkmark-check-anim 1s ease-in-out 0.5s forwards;
+}
+
+/* Keyframes for circle */
+@keyframes checkmark-circle-anim {
+    0% {
+        stroke-dashoffset: 166;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Keyframes for check */
+@keyframes checkmark-check-anim {
+    0% {
+        stroke-dashoffset: 26;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Modal headings */
+.modal-content h2 {
+    margin: 10px 0 20px 0;
+    font-size: 1.5em;
+}
+
+.error-modal h2 {
+    color: #ef4444;
+}
+
+.success-modal h2 {
+    color: #4CAF50;
+}
+
+/* Modal paragraphs */
+.modal-content p {
+    margin: 0 0 20px 0;
+    color: #333;
+}
+
+/* OK button */
+.ok-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+.error-ok {
+    background: #ef4444;
+    color: white;
+}
+
+.error-ok:hover {
+    background: #dc2626;
+}
+
+.success-ok {
+    background: #4CAF50;
+    color: white;
+}
+
+.success-ok:hover {
+    background: #45a049;
+}
+
+/* Modal animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInModal {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
