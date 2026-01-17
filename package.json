@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "axios": "^1.12.2",
+    "express": "^5.1.0",
+    "pg": "^8.16.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "scripts": {
+    "start": "concurrently \"npm --prefix backend run dev\" \"npm --prefix frontend start\" \"npm --prefix admin/admin-panel start\""
+  },
+  "name": "ecommerce-app",
+  "version": "1.0.0"
+}
